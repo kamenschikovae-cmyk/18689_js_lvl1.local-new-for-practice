@@ -9,11 +9,16 @@
         input[type='button'] {
             width: 100%;
             height: 30px;
+            background: linear-gradient(135deg, #f8f09b8b, #625611);
         }
 
         input[readonly] {
             text-align: right;
+            color:#282301e1;
             padding: 10px;
+            display: inline-block;
+            background: linear-gradient(135deg, #f9f8eba7, #e6db9fc8);
+            font-weight: bold;
         }
 
         body {
@@ -21,49 +26,134 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            background: linear-gradient(135deg, #fafcd4, #79682e);
+            font-family: 'Arial', Arial, sans-serif;
         }
 
         .calc {
-            border: double 5px black;
+            border: double 5px rgba(63, 31, 6, 0.635);
             border-radius: 10px;
             padding: 10px;
+            background: #765907;
         }
+        input[type='button']:active {
+            transform: translateY(5px);
+            box-shadow: 
+                0 2px 0 #3a2a0a,
+                0 4px 8px rgba(0, 0, 0, 0.15);
+            filter: brightness(0.85);
+            transition: all 0.05s ease;
+        }
+        .tooltip-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .tooltip-wrapper .tooltip-text {
+            visibility: hidden;
+            opacity: 0;
+            width: auto;
+            min-width: 80px;
+            max-width: 200px;
+            background: #423615;
+            color: #f8f8c1;
+            text-align: center;
+            border-radius: 8px;
+            padding: 6px 14px;
+            position: absolute;
+            z-index: 1000;
+            bottom: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-family: Arial, sans-serif;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(99, 50, 95, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.47);
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            pointer-events: none;
+        }
+         .tooltip-wrapper:hover .tooltip-text {
+            visibility: visible;
+            opacity: 0.75;
+         }
     </style>
 </head>
 <body>
     <div class="calc">
         <table>
             <tr>
-                <td colspan="4" ><input id="display" readonly value="0"></td>
+                <td colspan="4" > <input id="display" readonly value="0">
+                   </td>
             </tr>
             <tr>
-                <td><input type="button" value="CE" onclick="clearDisplay()"></td>
-                <td><input type="button" value="C" onclick="clearDisplay()"></td>
-                <td colspan="2"><input type="button" value="&lt;=" onclick="backSpace()"></td>
+                <td> 
+                <div class="tooltip-wrapper clr"> 
+                <input type="button" value="CE" onclick="clearDisplay()">
+                <span class="tooltip-text">Очистить всё</span>
+                </div>
+                </td>
+                <td> 
+                    <div class="tooltip-wrapper clr"> 
+                    <input type="button" value="C" onclick="clearDisplay()"> 
+                    <span class="tooltip-text">Очистить дисплей</span>
+                </div>
+                </td>
+                <td colspan="2"> 
+                    <div class="tooltip-wrapper clr">
+                        <input type="button" value="&lt;=" onclick="backSpace()">
+                    <span class="tooltip-text">Удалить символ</span>
+                    </div>
+                </td>
             </tr>
             <tr>
-                <td><input type="button" value="7" onclick="addDigit(this)"></td>
-                <td><input type="button" value="8" onclick="addDigit(this)"></td>
-                <td><input type="button" value="9" onclick="addDigit(this)"></td>
-                <td><input type="button" value="/" onclick="setOperation('/')"></td>
+                <td>
+                    <div class="tooltip-wrapper num"><input type="button" value="7" onclick="addDigit(this)">
+                    <span class="tooltip-text">Семь</span>
+                    </div> </td>
+                <td> <div class="tooltip-wrapper num"><input type="button" value="8" onclick="addDigit(this)">
+                <span class="tooltip-text">Восемь</span>
+                    </div> </td>
+                <td> <div class="tooltip-wrapper num"> <input type="button" value="9" onclick="addDigit(this)">
+                <span class="tooltip-text">Девять</span>
+                    </div> </td>
+                <td> <div class="tooltip-wrapper op"> <input type="button" value="/" onclick="setOperation('/')">
+                <span class="tooltip-text">Деление</span>
+                    </div></td>
             </tr>
             <tr>
-                <td><input type="button" value="4" onclick="addDigit(this)"></td>
-                <td><input type="button" value="5" onclick="addDigit(this)"></td>
-                <td><input type="button" value="6" onclick="addDigit(this)"></td>
-                <td><input type="button" value="*" onclick="setOperation('*')"></td>
+                <td>
+                    <div class="tooltip-wrapper num"> <input type="button" value="4" onclick="addDigit(this)">
+                    <span class="tooltip-text">Четыре</span> </div>
+                </td>
+                <td> <div class="tooltip-wrapper num"><input type="button" value="5" onclick="addDigit(this)">
+                <span class="tooltip-text">Пять</span> </div>
+                </td>
+                <td> <div class="tooltip-wrapper num"> <input type="button" value="6" onclick="addDigit(this)">
+                <span class="tooltip-text">Шесть</span> </div>
+                </td>
+                <td> <div class="tooltip-wrapper op"> <input type="button" value="*" onclick="setOperation('*')">
+                <span class="tooltip-text">Умножение</span> </div></td>
             </tr>
             <tr>
-                <td><input type="button" value="1" onclick="addDigit(this)"></td>
-                <td><input type="button" value="2" onclick="addDigit(this)"></td>
-                <td><input type="button" value="3" onclick="addDigit(this)"></td>
-                <td><input type="button" value="-" onclick="setOperation('-')"></td>
+                <td> <div class="tooltip-wrapper num"><input type="button" value="1" onclick="addDigit(this)">
+                <span class="tooltip-text">Один</span> </div></td>
+                <td> <div class="tooltip-wrapper num"> <input type="button" value="2" onclick="addDigit(this)">
+                <span class="tooltip-text">Два</span> </div></td>
+                <td> <div class="tooltip-wrapper num"><input type="button" value="3" onclick="addDigit(this)">
+                <span class="tooltip-text">Три</span> </div></td>
+                <td> <div class="tooltip-wrapper op"> <input type="button" value="-" onclick="setOperation('-')">
+                <span class="tooltip-text">Вычитание</span> </div></td>
             </tr>
             <tr>
-                <td><input type="button" value="0" onclick="addDigit(this)"></td>
-                <td><input type="button" value="." onclick="setDot()"></td>
-                <td><input type="button" value="=" onclick="enterCalc()"></td>
-                <td><input type="button" value="+" onclick="setOperation('+')"></td>
+                <td> <div class="tooltip-wrapper num"> <input type="button" value="0" onclick="addDigit(this)">
+                <span class="tooltip-text">Ноль</span> </div></td>
+                <td> <div class="tooltip-wrapper num"> <input type="button" value="." onclick="setDot()">
+                <span class="tooltip-text">Десятичная точка</span> </div></td>
+                <td> <div class="tooltip-wrapper eq"> <input type="button" value="=" onclick="enterCalc()">
+                <span class="tooltip-text">Вычислить результат</span> </div></td>
+                <td> <div class="tooltip-wrapper op"> <input type="button" value="+" onclick="setOperation('+')">
+                <span class="tooltip-text">Сложение</span> </div></td>
             </tr>
         </table>
     </div>
