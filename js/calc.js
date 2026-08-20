@@ -52,38 +52,21 @@ function clearDisplay(){
 }
 
 function calcOperation(value){
-    /*if(operation == '-'){
-
-    }else if(operation == '+'){
-
-    }else if(operation == '*'){
-
-    }else {
-        // default
-    } */
-
-    switch(operation){
-        case '-':
-            value = backValue - value;
-            break;
-        
-        case '+':
-            value = backValue + value;
-            break;
-
-        case '*':
-            value = backValue * value;
-            break;
-        
-        case '/':
-            value = backValue / value;
-            break;
-
-        default:
-            // действия по умолчанию, если нет указанных значений выше
-            return value;
+    if (operation == '/' && value === 0) {
+        let display = document.getElementById('display');
+        alert("Нельзя делить на ноль");
+        operation = '';
+        backValue = 0;
+        return 0;
     }
 
+    switch(operation){
+        case '-': value = backValue - value; break;
+        case '+': value = backValue + value; break;
+        case '*': value = backValue * value; break;
+        case '/': value = backValue / value; break;
+        default: return value;
+    }
     return value;
 }
 
