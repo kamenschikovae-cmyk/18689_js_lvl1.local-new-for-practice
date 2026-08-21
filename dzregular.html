@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация на сайте</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('./mushroom_clipart.png');
+            background-size: auto;
+            background-blend-mode: overlay;  /* смешивание с цветом */
+            background-color: rgba(245, 240, 225, 0.5); /*Фон всей страницы*/
+            display: flex;
+            background-position: center 70%;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /*viewport height(высота видимой области экрана)*/
+            margin: 0;
+            padding: 20px;
+
+        }
+        .form-container {
+            background: #e8dcc8;
+            padding: 20px 40px;
+            z-index: 1;/*это чтобы сделать так, чтобы форма-контейнер с полями была поверх body с полупрозрачной картинкой, типа выдвигаем вперёд*/
+            position:relative;
+            border-radius: 20px; /*скруглить форму = border-radius, хотя если под ретро , может  наоборот угловатая форма была бы лучше с контрастными цветами - интернет ранних нулевых*/
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            width: 320px;
+            border: 1px solid #d4c5a9;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #5a4a3a;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #4d3e2f;
+            font-size: 0.95em;
+        }
+
+        /* Это поля ввода*/
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            box-sizing: border-box;
+            border: 1px solid #c9b99a;
+            border-radius: 10px;
+            background: #fefcf7;
+            font-size: 1em;
+            transition: border-color 0.8s, box-shadow 0.8s;
+        }
+
+        .form-group input:focus {
+            border-color: #b8a07c;
+            outline: none;
+            box-shadow: 0 0 8px rgba(184, 160, 124, 0.4);
+        }
+
+        .error-message {
+            color: #b33c3c;
+            font-size: 0.85em;
+            margin-top: 4px;
+            min-height: 1.2em;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #b8a07c;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #a08864;
+        }
+
+        .success {
+            color: #2e7d32;
+            text-align: center;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Один шаг до новых граней познания</h2>
+
+        <form id="registerForm" novalidate>
+            <div class="form-group">
+                <label for="lastName">Укажите вашу фамилию</label>
+                <input type="text" id="lastName" placeholder="Введите фамилию" required>
+                <div class="error-message" id="lastNameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="firstName">Как вас зовут</label>
+                <input type="text" id="firstName" placeholder="Введите имя" required>
+                <div class="error-message" id="firstNameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="birthdate">Дата рождения</label>
+                <input type="text" id="birthdate" placeholder="Укажите в формате ДД-ММ-ГГГГ" required>
+                <div class="error-message" id="birthdateError"></div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Электронная почта</label>
+                <input type="email" id="email" placeholder="example@mail.ru" required>
+                <div class="error-message" id="emailError"></div>
+            </div>
+
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+
+        <div id="formSuccess" class="success"></div>
+    </div>
+   <script src="js/dzregular.js"></script>
+</body>
+</html>
