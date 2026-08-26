@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Опросная форма</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #e9d8b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .form-card {
+            max-width: 720px;
+            width: 100%;
+            display: relative;
+            background: #f5f3ef;
+            border-radius: 15px;ы
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.10);
+            padding: 35px 40px 40px;
+            transition: 0.2s;
+        }
+
+        .form-card h1 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #1e293b;
+            letter-spacing: -0.3px;
+            border-bottom: 2px solid #e9edf4;
+            padding-bottom: 18px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .form-card h1 small {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6b7a93;
+            letter-spacing: 0;
+        }
+
+        .field-group {
+            margin-bottom: 24px;
+        }
+
+        .field-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 15px;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .field-group .hint {
+            display: block;
+            font-size: 13px;
+            color: #6b7a93;
+            font-weight: 400;
+            margin-top: 4px;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border-left: 3px solid #b9c8dd;
+        }
+
+        .field-group .hint-icon {
+            display: inline-block;
+            font-size: 13px;
+            color: #6b7a93;
+            font-weight: 400;
+            margin-left: 6px;
+            cursor: default;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 15px;
+            border: 1.5px solid #dce1ea;
+            border-radius: 10px;
+            background: #ffffff;
+            transition: 0.2s;
+            font-family: inherit;
+            color: #1e293b;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #5b7cfa;
+            box-shadow: 0 0 0 3px rgba(91, 124, 250, 0.15);
+        }
+
+        input::placeholder {
+            color: #a8b6cc;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 28px;
+            padding-top: 4px;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 400;
+            font-size: 15px;
+            color: #1e293b;
+            cursor: pointer;
+        }
+
+        .radio-group input[type="radio"],
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #5b7cfa;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .inline-fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 20px;
+        }
+
+        .inline-fields .field-group {
+            flex: 1 1 180px;
+            margin-bottom: 0;
+        }
+
+        .range-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .range-wrapper input[type="range"] {
+            flex: 1;
+            accent-color: #5b7cfa;
+            height: 6px;
+            cursor: pointer;
+        }
+
+        .range-wrapper .range-value {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1e293b;
+            min-width: 36px;
+            text-align: center;
+        }
+
+        .file-upload-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            flex: 1;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+        .file-upload-wrapper .file-name {
+            font-size: 14px;
+            color: #6b7a93;
+            background: #f1f4f9;
+            padding: 4px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 18px;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 2px solid #e9edf4;
+        }
+
+        .action-bar .action-label {
+            font-weight: 500;
+            color: #1e293b;
+            margin-right: 4px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            font-size: 15px;
+            font-weight: 500;
+            border: none;
+            border-radius: 30px;
+            background: #e9edf4;
+            color: #1e293b;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: #c9972b;
+        }
+
+        .btn-primary {
+            background: #5b7cfa;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #3f64f0;
+            box-shadow: 0 4px 12px rgba(91, 124, 250, 0.30);
+        }
+
+        .btn-danger {
+            background: #fde7e9;
+            color: #b91c1c;
+        }
+
+        .btn-danger:hover {
+            background: #fcd0d4;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #dce1ea;
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #b9c8dd;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1.5px dashed #dce1ea;
+            margin: 20px 0 28px;
+        }
+
+        /* read-only hint box (like a disabled textarea for comments) */
+        .readonly-hint {
+            background: #f8fafc;
+            border: 1.5px solid #e9edf4;
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.5;
+            cursor: default;
+            user-select: none;
+        }
+
+        .readonly-hint strong {
+            color: #1e293b;
+        }
+
+        /* small screen */
+        @media (max-width: 550px) {
+            .form-card {
+                padding: 24px 18px;
+            }
+            .form-card h1 {
+                font-size: 22px;
+            }
+            .inline-fields .field-group {
+                flex: 1 1 100%;
+            }
+            .action-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .action-bar .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <!-- TITLE -->
+        <h1>
+            Форма опросник
+            <small>черновой опросник</small>
+        </h1>
+
+        <div class="field-group">
+            <label>Введите ФИО:</label>
+            <input type="text" placeholder="Иванов Иван Иванович" value="" />
+            <div class="radio-group" style="margin-top: 8px;">
+                <label><input type="radio" name="gender" /> М</label>
+                <label><input type="radio" name="gender" /> Ж</label>
+                <label><input type="radio" name="gender" /> Ну даже не знаю</label>
+            </div>
+        </div>
+
+        <!-- Проверка на совершеннолентие -->
+        <div class="field-group">
+            <label>Есть ли вам уже восемнадцать лет?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="age18" value="yes" /> Да</label>
+                <label><input type="radio" name="age18" value="no" /> Нет</label>
+            </div>
+        </div>
+
+        <div class="field-group">
+            <label>Укажите ваш день рождения:</label>
+            <input type="text" placeholder="дд.мм.гггг" value="dd.mm.yyyy" />
+        </div>
+
+        <!-- gjkysq djphfcn -->
+        <div class="field-group">
+            <label>Сколько вам полных лет:</label>
+            <input type="number" value="00" min="0" max="150" />
+        </div>
+
+        <div class="field-group">
+            <label>Ваша почта:</label>
+            <input type="email" value="example@mail.ru" />
+        </div>
+
+        <div class="field-group">
+            <label>Оцените полноту и удобство заполнения анкеты:</label>
+            <div class="range-wrapper">
+                <input type="range" min="0" max="10" value="7" id="surveyRating" />
+                <span class="range-value" id="ratingDisplay">7</span>
+            </div>
+        </div>
+
+        <div class="field-group">
+            <label>Введите ваш пароль от почты:</label>
+            <input type="password" placeholder="••••••••" value="12345678" />
+        </div>
+       
+        <div class="field-group">
+            <label>Какую вы предпочитаете ОС:</label>
+            <select>
+                <option>Android</option>
+                <option>Mac OS</option>
+                <option>Mobile</option>
+                <option>Android</option> <!-- дубликат как на картинке -->
+            </select>
+        </div>
+        
+        <div class="field-group">
+            <label>Какую вы предпочитаете ОС:</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" /> Android</label>
+                <label><input type="checkbox" /> Mac OS</label>
+                <label><input type="checkbox" /> Mobile</label>
+                <label><input type="checkbox" /> Android</label>
+            </div>
+        </div>
+
+        <!-- Хобби -->
+        <div class="field-group">
+            <label>Ваше хобби:</label>
+            <input type="text" placeholder="Например, фотография, спорт, чтение..." />
+        </div>
+
+        <!-- можно прикрепить файл, но непонятно как ограничить его объем и разрешенные форматы -->
+        <div class="field-group">
+            <label>Прикрепить вложение</label>
+            <div class="file-upload-wrapper">
+                <input type="file" />
+                <span class="file-name">Без вложений</span>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <span class="action-label">Опции:</span>
+            <br></br>
+            <button class="btn btn-outline">Проверить заполнение полей</button>
+            <button class="btn btn-reset">Сбросить</button>
+            <button class="btn btn-send">Отправить</button>
+        </div>
+
+        <hr class="divider" />
+
+        <h2 style="font-size:18px; font-weight:500; color:#00397a; margin-bottom:18px;">
+            Дополнительно
+        </h2>
+
+        <!-- 1. Телефон -->
+        <div class="field-group">
+            <label>Укажите ваш контактный телефон</label>
+            <input type="tel" placeholder="+7 (999) 123-45-67" />
+            <span class="hint">Для связи с вами по вопросам опроса</span>
+        </div>
+        <div class="field-group">
+            <label>Город / регион</label>
+            <select>
+                <option value="">Выберите город</option>
+                <option>Москва</option>
+                <option>Санкт-Петербург</option>
+                <option>Екатеринбург</option>
+                <option>Новосибирск</option>
+                <option>Другой</option>
+            </select>
+        </div>
+        <div class="field-group">
+            <label>Уровень образования</label>
+            <div class="radio-group">
+                <label><input type="radio" name="edu" /> Среднее</label>
+                <label><input type="radio" name="edu" /> Среднее специальное</label>
+                <label><input type="radio" name="edu" /> Высшее (бакалавр)</label>
+                <label><input type="radio" name="edu" /> Высшее (магистр/специалист)</label>
+                <label><input type="radio" name="edu" /> Учёная степень</label>
+            </div>
+        </div>
+        <div class="field-group">
+            <label>Опыт работы (лет)</label>
+            <input type="number" placeholder="0" min="0" max="60" />
+            <div class="readonly-hint">
+                <strong>Подсказка:</strong> Укажите полный стаж работы по специальности.
+                Если вы студент или без опыта — поставьте 0.
+            </div>
+        </div>
+
+        <div class="field-group">
+            <label>Дата, с которой вы готовы начать работу</label>
+            <input type="date" />
+            <span class="hint">Укажите дату, когда вы готовы приступить к  работе. если вы уже свободны, укажите сегодняшнюю</span>
+        </div>
+
+        <div class="field-group">
+            <label>Опыт работы с</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" /> JavaScript</label>
+                <label><input type="checkbox" /> Python</label>
+                <label><input type="checkbox" /> Java</label>
+                <label><input type="checkbox" /> C#</label>
+                <label><input type="checkbox" /> PHP</label>
+                <label><input type="checkbox" /> Go</label>
+                <label><input type="checkbox" /> Rust</label>
+                <label><input type="checkbox" /> Swift</label>
+                <label><input type="checkbox" /> С++</label>
+                <label><input type="checkbox" /> Язык платформы 1С</label>
+                <label><input type="checkbox" /> Kubernetes</label>
+                <label><input type="checkbox" /> PostgreSQL</label>
+                <label><input type="checkbox" /> MySQL</label>
+                <label><input type="checkbox" /> MongoDB</label>
+                <label><input type="checkbox" /> AS/400</label>
+            </div>
+            <span class="hint">Выберите все, с чем имеете опыт работы</span>
+        </div>
+  
+        <div class="field-group">
+            <label>Комментарии</label>
+            <textarea rows="3" placeholder="Что-то ещё, что хотите сообщить…"></textarea>
+            <span class="hint">Отметьте, с чем ещё возможно у вас есть опыт работы, ваши soft-skills</span>
+        </div>
+        <div class="field-group">
+            <div class="readonly-hint">
+                <strong>Важно:</strong> 
+                Все поля, отмеченные звёздочкой, обязательны для заполнения.
+                Ваши данные будут использованы только в рамках данного опроса.
+            </div>
+        </div>
+
+    </div>
+
+ <!-- Нужно проставить логику к кнопкам -->
+
+</body>
+</html>
